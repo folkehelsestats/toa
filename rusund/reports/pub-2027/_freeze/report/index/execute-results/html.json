@@ -1,0 +1,15 @@
+{
+  "hash": "321fe2b0c9d56cacb9ea0e2a5fd39b83",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Innledning\n\n**Sist oppdatert:** 01. desember 2026\n\n**NB!** Resultatene som vises er midlertidige og kan endres. Vennligst ikke referer til disse før endelig publisering.\n\n\n\n\nDenne rapporten, Tall om alkohol, presenterer bruk og bruksmønster for alkohol i\nden norske befolkningen, inkludert risikofylt alkoholbruk. Den viser også\nhvordan bruken fordeler seg mellom ulike befolkningsgrupper etter alder, kjønn,\nfødeland, yrkeskategori og utdanningsnivå, og belyser ulike negative\nkonsekvenser av egen og andres alkoholbruk. Videre presenterer rapporten noen\ntall knyttet til alkoholomsetningen, forvaltning av alkoholloven, samt\nbefolkningens holdninger til og kunnskap om alkohol.\n\nBruk av alkohol er utbredt i Norge og har vært, og er, en viktig risikofaktor\nfor mange sykdommer og tap av friske leveår. Alkohol bidrar betydelig til\nsykdomsbyrden nasjonalt og internasjonalt, både for menn og kvinner\n(Sykdomsbyrde i Norge (fhi.no)). Det er ingen helsemessig trygg nedre grense for\ninntak av alkohol. Bruk av alkohol kan\nmedføre betydelige kostnader for brukeren selv, for tredjepersoner, inkludert\narbeidslivet og for samfunnet som helhet (Samfunnskostnader ved alkoholbruk\n(osloeconomics.no)). Tiltak som begrenser alkoholbruken i samfunnet, som for\neksempel aldersgrenser og begrensede skjenke- og salgstider, er viktige for å\nredusere det totale omfanget av alkoholrelaterte problemer.\n\nFor å kunne arbeide målrettet for å forebygge og redusere alkoholrelatert skade\ni befolkningen, er det viktig med et godt kunnskapsgrunnlag. Rapporten er et\nbidrag til dette kunnskapsgrunnlaget og inngår i Helsedirektoratets statistikk\nom alkohol og rusmidler for monitorering av rusmiddelsituasjonen.\n\nTall om alkohol samler data fra flere ulike kilder. Disse omtales under i\nmetodekapittelet. Rapporten er dynamisk og oppdateres etter hvert som nye data\nblir tilgjengelige. Det er mulig å motta varsel om oppdateringer via en\nabonnementsfunksjon som ligger nederst på rapportens forside. Rapporten er en\ndel av en serie på tre ulike publikasjoner om rusmiddel- og tobakksbruk, der de\nandre publikasjonene er Tal om tobakk og Tall om illegale rusmidler.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,7 @@
+/.quarto/
+
+/outputs/
+outputs/
+/rusund/reports/pub-2026/outputs/
+
+**/*.quarto_ipynb
