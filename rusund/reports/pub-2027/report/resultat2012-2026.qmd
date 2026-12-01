@@ -618,51 +618,108 @@ kjonnDiff <- enhetDiff[, abs(round(diff(V1), digits = 0))]
 #| warning: false
 #| fig-cap: "Figur 14: Alkoholbruk siste 4 uker"
 
-create_ci_graph(data = enhetTbl,
-                title = "Figur 14: Alkoholbruk siste 4 uker",
-                caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-                y_axis_title = "Antall alkoholenheter",
-                ylim = c(0,35))
+# create_ci_graph(data = enhetTbl,
+#                 title = "Figur 14: Alkoholbruk siste 4 uker",
+#                 caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+#                 y_axis_title = "Antall alkoholenheter",
+#                 ylim = c(0,35))
+
+library(highdir)
+specBrk <- hd_spec(enhetTbl, x = "year", y = "adj_enhet")
+optBrk <- hd_opts(
+  title = "Figur 14: Alkoholbruk siste 4 uker",
+  subtitle = "Antall gjennomsnittlig inntak i alkoholenheter de siste 4 ukene med nedre og øvre grense for 95% konfidensintervall, 2012–2026",
+  caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+  ylab = "Antall alkoholenheter",
+  ylim = c(0, 35))
+
+hd_make(specBrk, "arearange", optBrk, ymin = "lower_enhet", ymax = "upper_enhet")
 ```
 
 Figurene nedenfor illustrerer det aldersjusterte alkoholforbruket blant menn og
 kvinner. Beregningene viser at menn i gjennomsnitt inntar `r kjonnDiff` flere
 alkoholenheter enn kvinner siste fire uker i perioden fra 2012 til 2026.
 
+```{r alko-enhet-kjonn-fig}
+#| echo: false
+#| warning: false
+#| fig-cap: "Figur 15: Alkoholinntak blant menn og kvinner over tid"
+
+
+## Kjonn kodebook
+genderVal <- c("Menn" = 1, "Kvinner" = 2)
+genderKB <- data.table(v1 = as.integer(genderVal),
+                       v2 = names(genderVal))
+enhetKjonn[genderKB, on = c(kjonn = "v1"), kjonn2 := i.v2]
+
+specKjonn <- hd_spec(enhetKjonn, x = "year", y = "adj_enhet", group = "kjonn2")
+optKjonn <- hd_opts(
+  title = "Figur 15: Alkoholbruk siste 4 uker",
+  subtitle = "Antall gjennomsnittlig inntak i alkoholenheter for menn og kvinner de siste 4 ukene med nedre og øvre grense for 95% konfidensintervall, 2012–2026",
+  caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+  ylab = "Antall alkoholenheter",
+  ylim = c(0, 35))
+
+hd_make(specKjonn, "arearange", optKjonn, ymin = "lower_enhet", ymax = "upper_enhet")
+
+
+```
+
 ```{r alko-enhet-menn-fig}
 #| echo: false
 #| warning: false
-#| fig-cap: "Figur 15: Alkoholinntak blant menn over tid"
+#| fig-cap: "Figur 16: Alkoholinntak blant menn over tid"
 
 enhetMenn <- enhetKjonn[kjonn == 1]
 
-mtitle <- "Figur 15: Alkoholinntak blant menn over tid"
+mtitle <- "Figur 16: Alkoholinntak blant menn over tid"
 msubt <- "Antall gjennomsnittlig inntak i alkoholenheter blant menn siste 4 uker\n med nedre og øvre grense for 95% konfidensintervall, 2012–2026"
 
-create_ci_graph(data = enhetMenn,
-                title = mtitle,
-                subtitle = msubt,
-                caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-                y_axis_title = "Antall alkoholenheter",
-                ylim = c(0,35))
+# create_ci_graph(data = enhetMenn,
+#                 title = mtitle,
+#                 subtitle = msubt,
+#                 caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+#                 y_axis_title = "Antall alkoholenheter",
+#                 ylim = c(0,35))
+
+
+specKjonnM <- hd_spec(enhetKjonn[kjonn == 1], x = "year", y = "adj_enhet")
+optKjonnM <- hd_opts(
+  title = mtitle,
+  subtitle = msubt,
+  caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+  ylab = "Antall alkoholenheter",
+  ylim = c(0, 35))
+
+hd_make(specKjonnM, "arearange", optKjonnM, ymin = "lower_enhet", ymax = "upper_enhet")
 ```
 
 ```{r alko-enhet-kvinner-fig}
 #| echo: false
 #| warning: false
-#| fig-cap: "Figur 16: Alkoholinntak blant kvinner over tid"
+#| fig-cap: "Figur 17: Alkoholinntak blant kvinner over tid"
 
 enhetKvinner <- enhetKjonn[kjonn == 2]
 
-ftitle <- "Figur 16: Alkoholinntak blant kvinner over tid"
+ftitle <- "Figur 17: Alkoholinntak blant kvinner over tid"
 fsubt <- "Antall gjennomsnittlig inntak i alkoholenheter blant kvinner siste 4 uker\n med nedre og øvre grense for 95% konfidensintervall, 2012–2026"
-create_ci_graph(data = enhetKvinner,
-                title = ftitle,
-                subtitle = fsubt, 
-                caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-                y_axis_title = "Antall alkoholenheter",
-                ylim = c(0,35)
-                )
+# create_ci_graph(data = enhetKvinner,
+#                 title = ftitle,
+#                 subtitle = fsubt, 
+#                 caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+#                 y_axis_title = "Antall alkoholenheter",
+#                 ylim = c(0,35)
+#                 )
+
+specKjonnK <- hd_spec(enhetKjonn[kjonn == 2], x = "year", y = "adj_enhet")
+optKjonnK <- hd_opts(
+  title = ftitle,
+  subtitle = fsubt,
+  caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+  ylab = "Antall alkoholenheter",
+  ylim = c(0, 35))
+
+hd_make(specKjonnK, "arearange", optKjonnK, ymin = "lower_enhet", ymax = "upper_enhet")
 
 ```
 
