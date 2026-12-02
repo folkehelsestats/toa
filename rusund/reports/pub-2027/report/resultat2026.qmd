@@ -418,8 +418,8 @@ bb[, tot :=  N/sum(N)*100]
 ```
 
 Analysen viser en tydelig korrelasjon mellom alkoholforbruk i ukedager og
-helgedager. Omtrent `r ukeDT[ukedag == 1 & helge == 1, round(percentage, 1)]` prosent av dem som rapporterer alkoholforbruk alle tre helgedagene (fredag til søndag), oppgir også at de drikker alkohol hver ukedag (mandag til torsdag). Videre viser dataene at
-`r ukeDT[ukedag == 3 & helge == 2, round(percentage, 1)]` av de som drikker to dager i ukedagene, også drikker alkohol to av helgedagene. Til tross for dette, har de 
+helgedager. Omtrent `r ukeDT[ukedag == 1 & helge == 1, round(percentage, 1)]` % av dem som rapporterer alkoholforbruk alle tre helgedagene (fredag til søndag), oppgir også at de drikker alkohol hver ukedag (mandag til torsdag). Videre viser dataene at
+`r ukeDT[ukedag == 3 & helge == 2, round(percentage, 1)]` % av de som drikker to dager i ukedagene, også drikker alkohol to av helgedagene. Til tross for dette, har de 
 fleste (`r bb[ukedag == 5, round(tot, digits=1)]` %)
 svart at de ikke drikker alkohol på ukedagene fra mandag til torsdag.
 
