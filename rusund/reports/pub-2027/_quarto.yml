@@ -39,6 +39,8 @@ website:
         text: "Tall om alkohol"
       - href: report/resultat2012-2026.qmd
         text: "Paneldata 2012–2026"
+      - href: report/resultat2026.qmd
+        text: "Data 2026"
 
 format:
   html:

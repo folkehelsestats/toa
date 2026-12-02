@@ -24,6 +24,7 @@ invisible(
 # Sti til datasettet
 source("https://raw.githubusercontent.com/folkehelsestats/rusus/refs/heads/main/folder-path.R")
 
+library(highdir)
 
 ## Data 2026
 ## --------------------------------------------------
