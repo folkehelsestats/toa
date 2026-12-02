@@ -12,7 +12,7 @@ source("setup.R")
 
 ## Andel som har drukket siste år i 2026
 
-```{r setup-2025}
+```{r setup-2026}
 #| echo: false
 #| warning: false
 
@@ -110,16 +110,12 @@ gt::gt(alkofreq)
 ```{r cal2-druk6}
 #| echo: false
 #| warning: false
+#| eval: false
 
-## source(file.path(curdir, "scripts/vintage/drikk6.R"))
+source("../scripts/vintage/drikk6.R")
 
 gender <- c("Menn", "Kvinner", "Alle")
 alko <- c("Siste år", "Månedlig eller oftere")
-
-## drk6_25 <- data.table(
-##  gender = rep(gender, each = length(alko)),
-##  alko   = rep(rep(alko, times = length(gender)))
-##  )
 
 # Lag data.table hvor alko gjentas 3 ganger per kjønn
 drk6_25 <- data.table(
@@ -136,6 +132,7 @@ drk6_25 <- data.table(
 
 ## Figur
 ```{r cal2-druk6-fig}
+#| eval: false
 #| fig-cap: "Figur 19: Andel som har drukket 6 eller flere alkoholenheter ved en og samme anledning, 2026"
 
 make_hist(d = drk6_25,

@@ -1,5 +1,5 @@
 
-## Global objects for 2024 skal være her
+## Global objects for 2026 skal være her
 ## ------------------------------------
 
 oldCols <- names(dt)
