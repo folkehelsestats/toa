@@ -668,11 +668,11 @@ hd_make(specKjonn, "arearange", optKjonn, ymin = "lower_enhet", ymax = "upper_en
 ```{r alko-enhet-menn-fig}
 #| echo: false
 #| warning: false
-#| fig-cap: "Figur 16: Alkoholinntak blant menn over tid"
+#| fig-cap: "Figur 16a: Alkoholinntak blant menn over tid"
 
 enhetMenn <- enhetKjonn[kjonn == 1]
 
-mtitle <- "Figur 16: Alkoholinntak blant menn over tid"
+mtitle <- "Figur 16a: Alkoholinntak blant menn over tid"
 msubt <- "Antall gjennomsnittlig inntak i alkoholenheter blant menn siste 4 uker\n med nedre og øvre grense for 95% konfidensintervall, 2012–2026"
 
 # create_ci_graph(data = enhetMenn,
@@ -697,11 +697,11 @@ hd_make(specKjonnM, "arearange", optKjonnM, ymin = "lower_enhet", ymax = "upper_
 ```{r alko-enhet-kvinner-fig}
 #| echo: false
 #| warning: false
-#| fig-cap: "Figur 17: Alkoholinntak blant kvinner over tid"
+#| fig-cap: "Figur 16b: Alkoholinntak blant kvinner over tid"
 
 enhetKvinner <- enhetKjonn[kjonn == 2]
 
-ftitle <- "Figur 17: Alkoholinntak blant kvinner over tid"
+ftitle <- "Figur 16b: Alkoholinntak blant kvinner over tid"
 fsubt <- "Antall gjennomsnittlig inntak i alkoholenheter blant kvinner siste 4 uker\n med nedre og øvre grense for 95% konfidensintervall, 2012–2026"
 # create_ci_graph(data = enhetKvinner,
 #                 title = ftitle,
