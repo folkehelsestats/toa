@@ -630,7 +630,7 @@ optBrk <- hd_opts(
   title = "Figur 14: Alkoholbruk siste 4 uker",
   subtitle = "Antall gjennomsnittlig inntak i alkoholenheter de siste 4 ukene med nedre og øvre grense for 95% konfidensintervall, 2012–2026",
   caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-  ylab = "Antall alkoholenheter",
+  ylab = "Antall alkoholenheter", xlab = "",
   ylim = c(0, 35))
 
 hd_make(specBrk, "arearange", optBrk, ymin = "lower_enhet", ymax = "upper_enhet")
@@ -657,7 +657,7 @@ optKjonn <- hd_opts(
   title = "Figur 15: Alkoholbruk siste 4 uker",
   subtitle = "Antall gjennomsnittlig inntak i alkoholenheter for menn og kvinner de siste 4 ukene med nedre og øvre grense for 95% konfidensintervall, 2012–2026",
   caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-  ylab = "Antall alkoholenheter",
+  ylab = "Antall alkoholenheter", xlab = "",
   ylim = c(0, 35))
 
 hd_make(specKjonn, "arearange", optKjonn, ymin = "lower_enhet", ymax = "upper_enhet")
@@ -688,7 +688,7 @@ optKjonnM <- hd_opts(
   title = mtitle,
   subtitle = msubt,
   caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-  ylab = "Antall alkoholenheter",
+  ylab = "Antall alkoholenheter", xlab = "", 
   ylim = c(0, 35))
 
 hd_make(specKjonnM, "arearange", optKjonnM, ymin = "lower_enhet", ymax = "upper_enhet")
@@ -716,7 +716,7 @@ optKjonnK <- hd_opts(
   title = ftitle,
   subtitle = fsubt,
   caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
-  ylab = "Antall alkoholenheter",
+  ylab = "Antall alkoholenheter", xlab = "",
   ylim = c(0, 35))
 
 hd_make(specKjonnK, "arearange", optKjonnK, ymin = "lower_enhet", ymax = "upper_enhet")
