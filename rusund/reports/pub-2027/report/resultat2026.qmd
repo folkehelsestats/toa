@@ -110,21 +110,8 @@ gt::gt(alkofreq)
 ```{r cal2-druk6}
 #| echo: false
 #| warning: false
-#| eval: false
 
 source("../scripts/vintage/drikk6.R")
-
-gender <- c("Menn", "Kvinner", "Alle")
-alko <- c("Siste år", "Månedlig eller oftere")
-
-# Lag data.table hvor alko gjentas 3 ganger per kjønn
-drk6_25 <- data.table(
-  gender = rep(gender, each = length(alko)),
-  alko   = rep(rep(alko, times = length(gender))),
-  n = c(1358, 542, 1031, 272, 2389, 814),
-  pros = c(63.1, 24.0, 43.7, 11.0, 53.5, 17.6)
-)
-
 
 ```
 
@@ -132,28 +119,23 @@ drk6_25 <- data.table(
 
 ## Figur
 ```{r cal2-druk6-fig}
-#| eval: false
-#| fig-cap: "Figur 19: Andel som har drukket 6 eller flere alkoholenheter ved en og samme anledning, 2026"
+#| fig-cap: "Figur 19: Episodisk høyt alkoholkonsum"
 
-make_hist(d = drk6_25,
-          x = gender,
-          y = pros,
-          group = alko,
-          n = n,
-          title = "Figur 19: Andel som har drukket 6 eller flere alkoholenheter ved en og samme anledning, 2026")
+drk6spec <- hd_spec(drk6, x = "gender", y = "percentage", group = "drink6")
+drk6opt <- hd_opts(
+  title = "Figur 19: Episodisk høyt alkoholkonsum",
+  subtitle =  "Andel som har drukket seks eller flere alkoholenheter ved én og samme anledning i løpet av det siste året og månedlig eller oftere etter kjønn, 2026",
+  caption = "Helsedirektoratet, tall fra Rus- og tobakksundersøkelsen (SSB)",
+  xlab = "", ylab = "prosent")
+
+hd_make(drk6spec, "column", drk6opt)
+
 ```
 
 ## Tabell
 ```{r cal2-druk6-tab}
-## cols <- c("kj", "drink6", "sum", "weighted_count")
-## drk6_25[, (cols) := NULL]
 
-colout <- c("alko", "gender", "n", "pros")
-colns <- c(" ", "Kjønn", "Antall", "Andel")
-setcolorder(drk6_25, colout)
-data.table::setnames(drk6_25, colout, colns)
-
-gt::gt(drk6_25)
+gt::gt(drk6)
 ```
 :::
 
